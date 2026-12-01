@@ -26,5 +26,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      # GitHub vindt het pakket soms pas na enkele seconden terug
+      - name: Even wachten op GitHub
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
